@@ -1,0 +1,14 @@
+[Unit]
+Description=SSH relay connection for %i
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=%i
+Environment=AUTOSSH_GATETIME=0
+ExecStart=/usr/bin/autossh -M 0 -N -T c4u-relay-tunnel
+Restart=always
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target

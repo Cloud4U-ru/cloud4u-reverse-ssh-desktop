@@ -1,0 +1,15 @@
+# Laptop → VPS → workstation. Replace VPS address and both login names.
+# Ноутбук → VPS → рабочая станция. Замените адрес VPS и оба логина.
+Host c4u-vps
+    HostName 203.0.113.10
+    User vpsadmin
+    Port 443
+
+Host home
+    HostName 127.0.0.1
+    Port 44443
+    User desktopuser
+    ProxyJump c4u-vps
+    HostKeyAlias home-desktop
+    ExitOnForwardFailure yes
+    LocalForward 127.0.0.1:5900 127.0.0.1:5900

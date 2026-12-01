@@ -1,0 +1,14 @@
+# Workstation → VPS. Replace the example VPS address.
+# Рабочая станция → VPS. Замените адрес VPS.
+Host c4u-relay-tunnel
+    HostName 203.0.113.10
+    User tunnel
+    Port 443
+    IdentityFile ~/.ssh/cloud4u-tunnel
+    IdentitiesOnly yes
+    BatchMode yes
+    StrictHostKeyChecking yes
+    ExitOnForwardFailure yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+    RemoteForward 127.0.0.1:44443 127.0.0.1:22

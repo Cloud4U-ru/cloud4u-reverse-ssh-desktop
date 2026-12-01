@@ -1,0 +1,14 @@
+[Unit]
+Description=Share the X11 desktop of %i on loopback
+Wants=display-manager.service
+After=display-manager.service
+
+[Service]
+User=%i
+WorkingDirectory=~
+ExecStart=/usr/bin/x11vnc -find -forever -shared -localhost -no6 -rfbport 5900 -rfbauth .vnc/passwd
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=graphical.target
